@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alchemical Symbols — Nigredo to Rubedo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; overflow: hidden; font-family: 'Georgia', serif; }
+    canvas { display: block; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; }
+    #ui {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      padding: 20px 28px; pointer-events: none; z-index: 10;
+    }
+    #stage-info {
+      pointer-events: none;
+    }
+    #stage-name {
+      font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: rgba(255,255,255,0.85); margin-bottom: 4px;
+      transition: color 1.5s ease;
+    }
+    #stage-desc {
+      font-size: 10px; letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.35);
+      font-style: italic;
+    }
+    #controls {
+      pointer-events: none;
+      text-align: right;
+      font-size: 9px; letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.2);
+      line-height: 1.9;
+    }
+    #regime-pills {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 6px; z-index: 10;
+    }
+    .pill {
+      padding: 5px 14px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(0,0,0,0.5); color: rgba(255,255,255,0.35);
+      font-family: 'Georgia', serif; font-size: 10px;
+      letter-spacing: 0.15em; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .pill:hover { color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.3); }
+    .pill.active { color: rgba(255,255,255,0.95); border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.07); }
+    #symbol-overlay {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 5; pointer-events: none;
+      opacity: 0; transition: opacity 1.2s;
+    }
+    #symbol-overlay.visible { opacity: 1; }
+    #symbol-overlay svg { width: 200px; height: 200px; }
+    #metal-ring {
+      position: fixed; top: 20px; right: 28px;
+      display: flex; flex-direction: column; gap: 8px;
+      z-index: 10;
+    }
+    .metal-sym {
+      font-size: 18px; color: rgba(255,255,255,0.2);
+      cursor: pointer; transition: color 0.3s;
+      text-align: center; line-height: 1;
+    }
+    .metal-sym.active { color: rgba(255,255,255,0.85); }
+    .metal-sym:hover { color: rgba(255,255,255,0.55); }
+  </style>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <div id="regime-pills">
+    <div class="pill active" data-stage="0">Nigredo</div>
+    <div class="pill" data-stage="1">Albedo</div>
+    <div class="pill" data-stage="2">Citrinitas</div>
+    <div class="pill" data-stage="3">Rubedo</div>
+    <div class="pill" data-stage="4">Great Work</div>
+  </div>
+
+  <div id="metal-ring">
+    <div class="metal-sym" data-metal="sun" title="☉ Sun — Gold">☉</div>
+    <div class="metal-sym" data-metal="moon" title="☽ Moon — Silver">☽</div>
+    <div class="metal-sym" data-metal="mars" title="♂ Mars — Iron">♂</div>
+    <div class="metal-sym" data-metal="venus" title="♀ Venus — Copper">♀</div>
+    <div class="metal-sym" data-metal="mercury" title="☿ Mercury — Quicksilver">☿</div>
+    <div class="metal-sym" data-metal="jupiter" title="♃ Jupiter — Tin">♃</div>
+    <div class="metal-sym" data-metal="saturn" title="♄ Saturn — Lead">♄</div>
+  </div>
+
+  <div id="symbol-overlay"><svg viewBox="0 0 200 200"></svg></div>
+
+  <div id="ui">
+    <div id="stage-info">
+      <div id="stage-name">Nigredo</div>
+      <div id="stage-desc">blackening — putrefaction — the shadow work</div>
+    </div>
+    <div id="controls">
+      SPACE advance &nbsp; A auto-play &nbsp; O ouroboros &nbsp; M metals &nbsp; E emblem
+    </div>
+  </div>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
